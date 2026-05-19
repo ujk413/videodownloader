@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Video Downloader</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="workspace">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">yt-dlp · localhost</p>
+            <h1>Скачать видео или аудио</h1>
+          </div>
+          <div class="status-pill" id="toolStatus">Готов</div>
+        </div>
+
+        <form class="url-panel" id="infoForm">
+          <label for="urlInput">Ссылка</label>
+          <div class="input-row">
+            <input id="urlInput" type="url" placeholder="https://..." autocomplete="off" required />
+            <button type="submit" id="analyzeButton">Проверить</button>
+          </div>
+          <label class="check-row">
+            <input id="playlistInput" type="checkbox" />
+            <span>Скачивать плейлист, если ссылка ведет на плейлист</span>
+          </label>
+        </form>
+
+        <section class="media-card is-hidden" id="mediaCard">
+          <div class="thumb-wrap">
+            <img id="thumbnail" alt="" />
+          </div>
+          <div class="media-body">
+            <div class="media-meta" id="mediaMeta">Видео найдено</div>
+            <h2 id="mediaTitle">Название</h2>
+            <p id="mediaSub">Выберите формат и запустите скачивание.</p>
+            <div class="control-grid">
+              <label>
+                Качество
+                <select id="formatSelect"></select>
+              </label>
+              <button type="button" id="downloadButton">Скачать</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="progress-panel is-hidden" id="progressPanel">
+          <div class="progress-head">
+            <div>
+              <p class="eyebrow">Загрузка</p>
+              <h2 id="jobTitle">Задача</h2>
+            </div>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="bar">
+            <div id="barFill"></div>
+          </div>
+          <div class="job-line">
+            <span id="jobStatus">Ожидание</span>
+            <span id="jobSpeed"></span>
+            <span id="jobEta"></span>
+          </div>
+          <div class="files" id="files"></div>
+          <pre id="log"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
